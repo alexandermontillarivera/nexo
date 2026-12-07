@@ -1,0 +1,96 @@
+---
+const data = Astro.locals.logistics
+---
+
+<dialog id="shipment-dialog" aria-labelledby="shipment-title">
+	<form id="shipment-form">
+		<div class="dialog-heading">
+			<div>
+				<span class="eyebrow">UN NUEVO DESTINO</span>
+				<h2 id="shipment-title">Programar envío</h2>
+			</div>
+			<button
+				type="button"
+				class="icon-button close-dialog"
+				aria-label="Cerrar"
+			>
+				✕
+			</button>
+		</div>
+		<p class="dialog-intro">
+			Elige una ruta, una mercancía y un chofer con unidad asignada.
+		</p>
+		<label>
+			Cliente
+			<input
+				name="client"
+				required
+				maxlength="70"
+				placeholder="Nombre de la empresa"
+			/>
+		</label>
+		<label>
+			Ruta
+			<select name="routeId" required>
+				{data?.routes.map((route) => (
+					<option value={route.id}>
+						{route.origin} → {route.destination}
+					</option>
+				))}
+			</select>
+		</label>
+		<div class="form-grid">
+			<label>
+				Mercancía
+				<select name="goodsId" required>
+					{data?.goods.map((goods) => (
+						<option value={goods.id}>{goods.name}</option>
+					))}
+				</select>
+			</label>
+			<label>
+				Peso (kg)
+				<input
+					type="number"
+					step="0.01"
+					min="0.01"
+					max="50000"
+					name="weight"
+					required
+					placeholder="2500"
+				/>
+			</label>
+		</div>
+		<label>
+			Chofer y camión
+			<select name="driver" required>
+				{data?.drivers
+					.filter((driver) => driver.truckId)
+					.map((driver) => (
+						<option value={driver.id}>
+							{driver.name} · {driver.truckUnit}
+						</option>
+					))}
+			</select>
+		</label>
+		<div class="form-grid">
+			<label>
+				Salida
+				<input type="datetime-local" name="departure" required />
+			</label>
+			<label>
+				Llegada estimada
+				<input type="datetime-local" name="arrival" required />
+			</label>
+		</div>
+		<p class="form-error" id="form-error" role="alert"></p>
+		<div class="dialog-actions">
+			<button type="button" class="secondary close-dialog">
+				Cancelar
+			</button>
+			<button class="primary" type="submit">
+				Crear envío ↗
+			</button>
+		</div>
+	</form>
+</dialog>

@@ -1,94 +1,98 @@
 import type { View, Refresh } from "@/types/logistics"
-import { navigate } from "astro:transitions/client"
-import { shipments } from "@/scripts/data/shipment-store.ts"
-import { persist } from "@/scripts/data/shipment-store.ts"
-import { toast } from "@/scripts/ui/toast.ts"
-import { $, formValues } from "@/scripts/utils/dom.ts"
-
+import { $, formValues, escapeHTML } from "@/scripts/utils/dom"
+import {
+	getData,
+	requestData,
+	errorMessage,
+} from "@/scripts/data/logistics-store"
+import { toast } from "@/scripts/ui/toast"
 export function initializeShipmentForm({
-	view,
 	onChange,
 }: {
 	view: View
 	onChange: Refresh
-}) {
+}): void {
 	const trigger = document.querySelector<HTMLButtonElement>("#new-shipment")
 	if (!trigger) return
+	const form = $<HTMLFormElement>("#shipment-form"),
+		dialog = $<HTMLDialogElement>("#shipment-dialog")
 	trigger.onclick = () => {
-		const form = $<HTMLFormElement>("#shipment-form")
 		form.reset()
 		$("#form-error").textContent = ""
-		const localInput = (d: Date) => {
-			const x = new Date(d.getTime() - d.getTimezoneOffset() * 60000)
-			return x.toISOString().slice(0, 16)
+		const data = getData()
+		const options = (name: string, items: { id: number; label: string }[]) => {
+			$<HTMLSelectElement>(`#shipment-form [name="${name}"]`).innerHTML =
+				items.length
+					? items
+							.map(
+								(item) =>
+									`<option value="${item.id}">${escapeHTML(item.label)}</option>`,
+							)
+							.join("")
+					: '<option value="">No hay registros disponibles</option>'
 		}
-		const now = new Date()
-		$<HTMLInputElement>('#shipment-form [name="departure"]').value = localInput(
-			new Date(now.getTime() + 3600000),
+		options(
+			"routeId",
+			data.routes.map((r) => ({
+				id: r.id,
+				label: r.origin + " → " + r.destination,
+			})),
 		)
-		$<HTMLInputElement>('#shipment-form [name="arrival"]').value = localInput(
-			new Date(now.getTime() + 14400000),
+		options(
+			"goodsId",
+			data.goods.map((g) => ({ id: g.id, label: g.name })),
 		)
-		$<HTMLDialogElement>("#shipment-dialog").showModal()
+		options(
+			"driver",
+			data.drivers
+				.filter((d) => d.truckId)
+				.map((d) => ({ id: d.id, label: d.name + " · " + d.truckUnit })),
+		)
+		const local = (date: Date) =>
+			new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+				.toISOString()
+				.slice(0, 16)
+		$<HTMLInputElement>("#shipment-form [name=departure]").value = local(
+			new Date(Date.now() + 3600000),
+		)
+		$<HTMLInputElement>("#shipment-form [name=arrival]").value = local(
+			new Date(Date.now() + 14400000),
+		)
+		dialog.showModal()
 	}
-	$<HTMLFormElement>("#shipment-form").onsubmit = (e) => {
-		e.preventDefault()
-		const values = formValues($<HTMLFormElement>("#shipment-form"))
-		const error = $("#form-error")
-		if (!values.client.trim()) {
-			error.textContent = "Escribe el nombre del cliente."
-			return
-		}
-		if (values.origin === values.destination) {
-			error.textContent = "El origen y el destino deben ser diferentes."
-			return
-		}
-		if (new Date(values.arrival) <= new Date(values.departure)) {
-			error.textContent = "La llegada debe ser posterior a la salida."
-			return
-		}
-		if (new Date(values.departure) < new Date()) {
-			error.textContent = "Selecciona una salida futura."
-			return
-		}
-		const driver = Number(values.driver)
-		if (
-			shipments.some(
-				(s) =>
-					s.driver === driver &&
-					s.status !== "Entregado" &&
-					new Date(values.departure) < new Date(s.arrival) &&
-					new Date(values.arrival) > new Date(s.departure),
+	form.onsubmit = async (event) => {
+		event.preventDefault()
+		const submit = form.querySelector<HTMLButtonElement>("button[type=submit]")!
+		if (submit.disabled) return
+		submit.disabled = true
+		$("#form-error").textContent = ""
+		try {
+			const values = formValues(form)
+			const departure = new Date(values.departure),
+				arrival = new Date(values.arrival)
+			if (
+				!Number.isFinite(departure.getTime()) ||
+				!Number.isFinite(arrival.getTime())
 			)
-		) {
-			error.textContent =
-				"Este chofer tiene otro envío en ese horario. Elige otro chofer u horario."
-			return
-		}
-		const id = `NX-${Math.max(1048, ...shipments.map((s) => Number(s.id.split("-")[1]) || 0)) + 1}`
-		shipments.unshift({
-			origin: values.origin,
-			destination: values.destination,
-			goods: values.goods,
-			departure: values.departure,
-			arrival: values.arrival,
-			client: values.client.trim(),
-			driver,
-			weight: Number(values.weight),
-			id,
-			status: "Programado",
-		})
-		const saved = persist()
-		if (!saved)
-			toast(
-				"Cambio guardado solo durante esta sesión. El almacenamiento no está disponible.",
-			)
-		$<HTMLDialogElement>("#shipment-dialog").close()
-		if (view === "overview" || view === "shipments") {
+				throw new Error("Completa las fechas del envío.")
+			await requestData("/api/shipments", "POST", {
+				client: values.client,
+				routeId: Number(values.routeId),
+				goodsId: Number(values.goodsId),
+				driver: Number(values.driver),
+				weight: Number(values.weight),
+				departure: departure.toISOString(),
+				arrival: arrival.toISOString(),
+			})
+			if (!document.contains(form)) return
+			dialog.close()
 			onChange()
-		} else {
-			navigate("/envios")
+			toast("Envío programado correctamente.")
+		} catch (error) {
+			if (document.contains(form))
+				$("#form-error").textContent = errorMessage(error)
+		} finally {
+			submit.disabled = false
 		}
-		if (saved) toast(`Envío ${id} programado correctamente.`)
 	}
 }

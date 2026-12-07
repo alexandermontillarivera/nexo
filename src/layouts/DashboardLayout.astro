@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css"
+import ShipmentForm from "@/components/ShipmentForm.astro"
 import CatalogForm from "@/components/CatalogForm.astro"
 import { catalogActions } from "@/scripts/catalog/config.ts"
 import { ClientRouter } from "astro:transitions"
@@ -15,6 +16,14 @@ const {
 	title = "Todo en movimiento.",
 	subtitle = "Una vista clara de lo que pasa, de principio a destino.",
 } = Astro.props
+const user = Astro.locals.user
+const initials =
+	user?.name
+		.split(/\s+/)
+		.slice(0, 2)
+		.map((part) => part[0])
+		.join("")
+		.toUpperCase() || "N"
 const labels = {
 	overview: "Resumen",
 	shipments: "Envíos",
@@ -89,12 +98,11 @@ const nav: [View, string, string][] = [
 					<span class="help-line"></span>
 				</div>
 				<div class="profile">
-					<span class="avatar">AM</span>
+					<span class="avatar">{initials}</span>
 					<div>
-						<strong>Ana Martínez</strong>
-						<small>Administradora</small>
+						<strong>{user?.name}</strong>
+						<small>Cuenta de trabajo</small>
 					</div>
-					<span class="online-dot"></span>
 				</div>
 			</div>
 		</aside>
@@ -124,7 +132,15 @@ const nav: [View, string, string][] = [
 						<i data-icon="bell"></i>
 						<span class="notification-dot"></span>
 					</button>
-					<span class="avatar small">AM</span>
+					<button
+						type="button"
+						class="icon-button logout-button"
+						data-logout
+						aria-label="Cerrar sesión"
+						title="Cerrar sesión"
+					>
+						<i data-icon="logout"></i>
+					</button>
 				</div>
 			</header>
 			<main>
@@ -136,6 +152,7 @@ const nav: [View, string, string][] = [
 					</div>
 					<button
 						class="primary"
+						disabled={!!Astro.locals.databaseError}
 						id={
 							(isCatalogView(view) ? catalogActions[view] : undefined)
 								? "new-resource"
@@ -146,6 +163,14 @@ const nav: [View, string, string][] = [
 						{(isCatalogView(view) ? catalogActions[view] : undefined)?.label ||
 							"Nuevo envío"}
 					</button>
+				</div>
+				<div
+					id="connection-error"
+					class="connection-error"
+					role="alert"
+					hidden={!Astro.locals.databaseError}
+				>
+					{Astro.locals.databaseError}
 				</div>
 				<slot />
 				<footer>
@@ -188,116 +213,27 @@ const nav: [View, string, string][] = [
 				))}
 			</nav>
 			<div class="mobile-drawer-profile">
-				<span class="avatar">AM</span>
+				<span class="avatar">{initials}</span>
 				<div>
-					<strong>Ana Martínez</strong>
-					<small>Administradora</small>
+					<strong>{user?.name}</strong>
+					<small>Cuenta de trabajo</small>
 				</div>
 			</div>
+			<button type="button" class="secondary mobile-logout" data-logout>
+				Cerrar sesión
+			</button>
 		</dialog>
-		<dialog id="shipment-dialog">
-			<form id="shipment-form">
-				<div class="dialog-heading">
-					<div>
-						<span class="eyebrow">UN NUEVO DESTINO</span>
-						<h2>Programar envío</h2>
-					</div>
-					<button
-						type="button"
-						class="icon-button close-dialog"
-						aria-label="Cerrar"
-					>
-						✕
-					</button>
-				</div>
-				<p class="dialog-intro">
-					Define la ruta. Nosotros te ayudamos a organizar el resto.
-				</p>
-				<label>
-					Cliente
-					<input
-						name="client"
-						required
-						maxlength="70"
-						placeholder="Nombre de la empresa"
-					/>
-				</label>
-				<div class="form-grid">
-					<label>
-						Origen
-						<select name="origin">
-							<option>Santo Domingo</option>
-							<option>Santiago</option>
-							<option>La Vega</option>
-							<option>Punta Cana</option>
-						</select>
-					</label>
-					<label>
-						Destino
-						<select name="destination">
-							<option>Santiago</option>
-							<option>Punta Cana</option>
-							<option>La Vega</option>
-							<option>Santo Domingo</option>
-						</select>
-					</label>
-				</div>
-				<div class="form-grid">
-					<label>
-						Mercancía
-						<select name="goods">
-							<option>Productos de consumo</option>
-							<option>Materiales de construcción</option>
-							<option>Equipos electrónicos</option>
-							<option>Alimentos refrigerados</option>
-						</select>
-					</label>
-					<label>
-						Peso (kg)
-						<input
-							type="number"
-							name="weight"
-							min="1"
-							max="20000"
-							required
-							placeholder="2500"
-						/>
-					</label>
-				</div>
-				<div class="form-grid">
-					<label>
-						Chofer y camión
-						<select name="driver">
-							<option value="2">Pedro Ramírez · NX-003</option>
-							<option value="3">Luis Méndez · NX-004</option>
-							<option value="4">María Santos · NX-005</option>
-						</select>
-					</label>
-					<label>
-						Salida
-						<input type="datetime-local" name="departure" required />
-					</label>
-				</div>
-				<label>
-					Llegada estimada
-					<input type="datetime-local" name="arrival" required />
-				</label>
-				<p class="form-error" id="form-error" role="alert"></p>
-				<div class="dialog-actions">
-					<button type="button" class="secondary close-dialog">
-						Cancelar
-					</button>
-					<button class="primary" type="submit">
-						Crear envío <span>↗</span>
-					</button>
-				</div>
-			</form>
-		</dialog>
+		<ShipmentForm />
 		<CatalogForm view={view} />
 		<dialog id="detail-dialog">
 			<div id="detail-content"></div>
 		</dialog>
 		<div class="toast" id="toast" role="status"></div>
+		<script
+			id="logistics-data"
+			type="application/json"
+			set:html={JSON.stringify(Astro.locals.logistics).replace(/</g, "\\u003c")}
+		/>
 		<script>
 			import "@/scripts/app.ts"
 		</script>

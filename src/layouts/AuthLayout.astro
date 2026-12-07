@@ -1,0 +1,33 @@
+---
+import "@/styles/global.css"
+import "@/styles/auth.css"
+interface Props {
+	title: string
+}
+const { title } = Astro.props
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta name="theme-color" content="#f5f6f8" />
+		<title>{title} — Nexo</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	</head>
+	<body class="auth-page">
+		<main class="auth-wrap">
+			<a href="/" class="auth-brand" aria-label="Nexo inicio">
+				<span class="brand-symbol">n</span>nexo<span>.</span>
+			</a>
+			<section class="auth-card">
+				<slot />
+			</section>
+			<p class="auth-footer">Nexo Transportes · Todo en su lugar.</p>
+		</main>
+		<script>
+			import "@/scripts/auth/forms"
+		</script>
+	</body>
+</html>

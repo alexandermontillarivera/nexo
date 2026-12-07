@@ -1,4 +1,6 @@
 const icons: Record<string, string> = {
+	logout: "M9 4H4v16h5 M13 8l4 4-4 4 M8 12h13",
+	key: "M8 14a5 5 0 1 1 0-10 5 5 0 0 1 0 10 M12 12l8 8 M17 17l3-3",
 	menu: "M4 6h16 M4 12h16 M4 18h16",
 	close: "m6 6 12 12 M18 6 6 18",
 	grid: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",

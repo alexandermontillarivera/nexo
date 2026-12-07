@@ -9,18 +9,29 @@
 		"preview": "astro preview",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
-		"start": "node ./dist/server/entry.mjs",
-		"typecheck": "astro check"
+		"start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
+		"typecheck": "astro check",
+		"db:migrate": "tsx scripts/db.ts migrate",
+		"db:seed": "tsx scripts/db.ts seed",
+		"db:check": "tsx scripts/db.ts check",
+		"db:create": "tsx scripts/db.ts create",
+		"test:integration": "tsx scripts/integration-test.ts",
+		"test": "tsx --test tests/validation.test.ts tests/auth.test.ts",
+		"user:create": "tsx scripts/create-user.ts",
+		"test:auth": "tsx scripts/auth-test.ts"
 	},
 	"dependencies": {
-		"@astrojs/node": "11.1.9",
-		"astro": "7.4.4"
+		"@astrojs/node": "11.1.15",
+		"astro": "7.4.14",
+		"mssql": "12.8.4"
 	},
 	"devDependencies": {
 		"@astrojs/check": "0.9.12",
+		"@types/mssql": "12.3.2",
 		"@types/node": "26.6.6",
 		"prettier": "3.9.10",
 		"prettier-plugin-astro": "1.1.2",
+		"tsx": "4.23.15",
 		"typescript": "6.0.3"
 	}
 }

@@ -1447,3 +1447,29 @@ html:has(.mobile-drawer[open]) {
 		padding-bottom: 24px;
 	}
 }
+
+.connection-error {
+	padding: 16px 20px;
+	margin-bottom: 24px;
+	border-radius: 10px;
+	background: #fff4e8;
+	color: #845b31;
+	font-size: 0.9375rem;
+}
+button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+.map-key #map-count {
+	margin-left: 0;
+	font-size: inherit;
+	color: inherit;
+}
+
+.mobile-logout {
+	width: 100%;
+	margin-top: 8px;
+}
+.logout-button {
+	color: #7a8a7b;
+}

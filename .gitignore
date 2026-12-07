@@ -3,3 +3,9 @@ dist/
 .astro/
 output/
 .playwright-cli/
+
+.env
+.env.*
+env.db
+!.env.example
+.tmp/

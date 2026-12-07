@@ -1,3 +1,10 @@
+---
+import { emptyLogistics } from "@/types/logistics"
+import { metrics, departures } from "@/scripts/overview/metrics"
+const data = Astro.locals.logistics ?? emptyLogistics()
+const values = metrics(data)
+---
+
 <section id="overview">
 	<div class="stats-grid">
 		<article class="stat-card">
@@ -5,11 +12,11 @@
 				Envíos activos<i data-icon="box"></i>
 			</div>
 			<div class="stat-value" id="active-count">
-				4
+				{values.active}
 			</div>
 			<div class="stat-bottom">
 				<span class="positive">↗ Operación en marcha</span>
-				<span>hoy</span>
+				<span>en operación</span>
 			</div>
 			<div class="sparkline">
 				<svg viewBox="0 0 180 35">
@@ -21,23 +28,19 @@
 			<div class="stat-top">
 				Camiones disponibles<i data-icon="truck"></i>
 			</div>
-			<div class="stat-value">
-				3<span>/ 8</span>
+			<div class="stat-value" id="fleet-available">
+				{values.available}
+				<span>/ {values.total}</span>
 			</div>
 			<div class="stat-bottom">
 				<span>
 					<b class="dot green"></b> Listos para salir
 				</span>
 			</div>
-			<div class="capacity">
-				<b></b>
-				<b></b>
-				<b></b>
-				<i></i>
-				<i></i>
-				<i></i>
-				<i></i>
-				<i></i>
+			<div class="capacity" id="capacity-bars">
+				{data.trucks.map((_, index) =>
+					index < values.available ? <b></b> : <i></i>,
+				)}
 			</div>
 		</article>
 		<article class="stat-card">
@@ -45,19 +48,20 @@
 				Entregas completadas<i data-icon="check"></i>
 			</div>
 			<div class="stat-value" id="delivered-count">
-				2
+				{values.delivered}
 			</div>
 			<div class="stat-bottom">
-				<span class="positive">100% de entregas a tiempo</span>
+				<span class="positive">Entregas registradas en el sistema</span>
 			</div>
 			<span class="stat-watermark">✓</span>
 		</article>
 		<article class="stat-card dark">
 			<div class="stat-top">
-				Kilómetros recorridos<i data-icon="route"></i>
+				Distancia entregada<i data-icon="route"></i>
 			</div>
-			<div class="stat-value">
-				1,284<span>km</span>
+			<div class="stat-value" id="distance-count">
+				{values.distance.toLocaleString("es-DO")}
+				<span>km</span>
 			</div>
 			<div class="stat-bottom">
 				<span>Conectando nuevos destinos</span>
@@ -193,7 +197,8 @@
 					</g>
 				</svg>
 				<div class="map-key">
-					<b class="dot green"></b> 2 camiones en tránsito{" "}
+					<b class="dot green"></b>{" "}
+					<span id="map-count">{values.transit} camiones en tránsito</span>{" "}
 					<span>Mapa ilustrativo</span>
 				</div>
 			</div>
@@ -206,7 +211,7 @@
 				</div>
 				<i data-icon="clock"></i>
 			</div>
-			<div id="departures"></div>
+			<div id="departures" set:html={departures(data)} />
 			<div class="agenda-foot">
 				<i data-icon="check"></i> Todo listo para seguir avanzando
 			</div>

@@ -1,29 +1,19 @@
-import { time, date, route } from "@/scripts/utils/format.ts"
-import { shipments } from "@/scripts/data/shipment-store.ts"
-import { $, escapeHTML } from "@/scripts/utils/dom.ts"
-import { drivers } from "@/scripts/data/demo.ts"
-
-export function renderSummary() {
+import { $ } from "@/scripts/utils/dom"
+import { getData } from "@/scripts/data/logistics-store"
+import { metrics, departures } from "@/scripts/overview/metrics"
+export function renderSummary(): void {
 	if (!document.querySelector("#overview")) return
-	{
-		$("#active-count").textContent = String(
-			shipments.filter((s) => s.status !== "Entregado").length,
-		)
-		$("#delivered-count").textContent = String(
-			shipments.filter((s) => s.status === "Entregado").length,
-		)
-		$(".nav-count").textContent = String(shipments.length)
-		const departures = shipments
-			.filter((s) => s.status === "Programado")
-			.sort((a, b) => a.departure.localeCompare(b.departure))
-			.slice(0, 3)
-		$("#departures").innerHTML = departures.length
-			? departures
-					.map(
-						(s) =>
-							`<div class="departure"><div class="departure-time">${time(s.departure)}<small>${date(s.departure)}</small></div><div class="departure-route"><strong>${route(s)}</strong><small>${escapeHTML(s.id)} · ${escapeHTML(drivers[s.driver])}</small></div><button data-detail="${escapeHTML(s.id)}" aria-label="Ver envío ${escapeHTML(s.id)}">↗</button></div>`,
-					)
-					.join("")
-			: '<p class="empty">No hay salidas pendientes.</p>'
-	}
+	const data = getData(),
+		values = metrics(data)
+	$("#active-count").textContent = String(values.active)
+	$("#delivered-count").textContent = String(values.delivered)
+	$("#fleet-available").innerHTML =
+		`${values.available}<span>/ ${values.total}</span>`
+	$("#distance-count").innerHTML =
+		`${values.distance.toLocaleString("es-DO")}<span>km</span>`
+	$("#capacity-bars").innerHTML = data.trucks
+		.map((_, index) => (index < values.available ? "<b></b>" : "<i></i>"))
+		.join("")
+	$("#map-count").textContent = `${values.transit} camiones en tránsito`
+	$("#departures").innerHTML = departures(data)
 }

@@ -1,6 +1,6 @@
 import type { View, Refresh } from "@/types/logistics"
-import { getCatalogRows } from "@/scripts/catalog/store.ts"
-import { shipments } from "@/scripts/data/shipment-store.ts"
+import { getData } from "@/scripts/data/logistics-store"
+
 import { $ } from "@/scripts/utils/dom.ts"
 import { buildOperationsTable } from "@/scripts/tables/model.ts"
 
@@ -8,7 +8,11 @@ export function initializeOperationsTable(view: View): Refresh {
 	let filter = "Todos",
 		query = ""
 	function render() {
-		$(".nav-count").textContent = String(shipments.length)
+		document
+			.querySelectorAll(".nav-count")
+			.forEach(
+				(element) => (element.textContent = String(getData().shipments.length)),
+			)
 		document
 			.querySelectorAll<HTMLButtonElement>("[data-filter]")
 			.forEach((b) =>
@@ -16,8 +20,8 @@ export function initializeOperationsTable(view: View): Refresh {
 			)
 		const { heads, rows, total, title } = buildOperationsTable(
 			view,
-			shipments,
-			{ filter, query, catalogRows: getCatalogRows(view) },
+			getData(),
+			{ filter, query },
 		)
 		$("#table-title").innerHTML = `${title} <span class="count">${total}</span>`
 		$("#table-subtitle").textContent = ["overview", "shipments"].includes(view)

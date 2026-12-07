@@ -1,5 +1,5 @@
 ---
-import { seed } from "@/scripts/data/demo.ts"
+import { emptyLogistics } from "@/types/logistics"
 import { buildOperationsTable } from "@/scripts/tables/model.ts"
 import type { View } from "@/types/logistics"
 interface Props {
@@ -8,7 +8,10 @@ interface Props {
 }
 const { overview = false, view = overview ? "overview" : "shipments" } =
 	Astro.props
-const table = buildOperationsTable(view, seed)
+const table = buildOperationsTable(
+	view,
+	Astro.locals.logistics ?? emptyLogistics(),
+)
 ---
 
 <section

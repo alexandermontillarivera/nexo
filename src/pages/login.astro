@@ -1,0 +1,57 @@
+---
+import AuthLayout from "@/layouts/AuthLayout.astro"
+import { safeDestination } from "@/server/auth/service"
+const next = safeDestination(Astro.url.searchParams.get("next"))
+---
+
+<AuthLayout title="Iniciar sesión">
+	<span class="eyebrow">TU ESPACIO DE TRABAJO</span>
+	<h1>Bienvenido a Nexo.</h1>
+	<p class="auth-intro">Inicia sesión para gestionar tu operación.</p>
+	{Astro.url.searchParams.has("expired") && (
+		<p class="auth-notice" role="status">
+			Tu sesión terminó. Inicia sesión de nuevo.
+		</p>
+	)}
+	<form id="login-form" class="auth-form">
+		<input type="hidden" name="next" value={next} />
+		<label>
+			Correo electrónico
+			<input
+				type="email"
+				name="email"
+				required
+				autocomplete="username"
+				maxlength="254"
+				placeholder="tu@empresa.com"
+				autofocus
+			/>
+		</label>
+		<label>
+			Contraseña
+			<div class="password-field">
+				<input
+					type="password"
+					name="password"
+					required
+					autocomplete="current-password"
+					maxlength="128"
+					placeholder="Tu contraseña"
+					id="login-password"
+				/>
+				<button
+					type="button"
+					data-toggle-password="login-password"
+					aria-label="Mostrar contraseña"
+					aria-pressed="false"
+				>
+					Mostrar
+				</button>
+			</div>
+		</label>
+		<p class="form-error" id="auth-error" role="alert" aria-live="polite"></p>
+		<button type="submit" class="primary auth-submit">
+			Iniciar sesión <span aria-hidden="true">↗</span>
+		</button>
+	</form>
+</AuthLayout>
