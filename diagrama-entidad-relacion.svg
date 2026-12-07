@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="1820" viewBox="0 0 2700 1820" role="img" aria-labelledby="title description">
+<title id="title">Diagrama entidad-relación de Nexo Logística</title>
+<desc id="description">Diez tablas SQL Server, con todos sus campos, claves primarias, foráneas, únicas y cardinalidades. Módulos de logística y autenticación.</desc>
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#18382c" flood-opacity=".05"/></filter></defs>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#243831}.mono{font-family:Consolas,Menlo,monospace}.muted{fill:#64776e}.line{fill:none;stroke:#6e8c7d;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.cardinality{font-size:19px;font-weight:700;fill:#2e6550}.relation{font-size:18px;fill:#385d4c}.tag{font-size:12px;font-weight:700;letter-spacing:.4px}.field{font-size:20px}.type{font-size:17px;fill:#6a7971}.heading{font-size:26px;font-weight:650}</style>
+<rect width="2700" height="1820" fill="#f3f6f3"/>
+<text x="60" y="78" font-size="46" class="" font-weight="700">Nexo Logística</text>
+<text x="60" y="121" font-size="26" class="muted" >Diagrama entidad-relación · esquema SQL Server</text>
+<text x="2640" y="77" font-size="20" class="muted" text-anchor="end" letter-spacing="2">10 TABLAS  /  7 RELACIONES</text>
+<text x="2640" y="118" font-size="18" class="muted" text-anchor="end">Fuente: migraciones 001_initial.sql y 002_auth.sql</text>
+<rect x="50" y="175" width="1910" height="1535" rx="26" fill="#edf3ee" stroke="#dce5dc" />
+<rect x="1990" y="175" width="650" height="1535" rx="26" fill="#eef1f5" stroke="#dce2e9" />
+<text x="90" y="232" font-size="25" class="" font-weight="650">01  Operaciones logísticas</text>
+<text x="2020" y="232" font-size="25" class="" font-weight="650">02  Acceso y seguridad</text>
+<path class="line" d="M540 440 H650 V680 H760"/>
+<rect x="603.0" y="558" width="94" height="30" rx="7" fill="#edf3ee" stroke="none" />
+<text x="650" y="580" font-size="18" class="relation" text-anchor="middle">TruckId</text>
+<text x="558" y="426" font-size="19" class="cardinality" >1</text>
+<text x="696" y="666" font-size="19" class="cardinality" >0..N</text>
+<path class="line" d="M540 940 H760"/>
+<rect x="598.0" y="900" width="104" height="30" rx="7" fill="#edf3ee" stroke="none" />
+<text x="650" y="922" font-size="18" class="relation" text-anchor="middle">DriverId</text>
+<text x="558" y="965" font-size="19" class="cardinality" >1</text>
+<text x="695" y="965" font-size="19" class="cardinality" >0..N</text>
+<path class="line" d="M540 1382 H650 V1160 H760"/>
+<rect x="598.0" y="1258" width="104" height="30" rx="7" fill="#edf3ee" stroke="none" />
+<text x="650" y="1280" font-size="18" class="relation" text-anchor="middle">ClientId</text>
+<text x="558" y="1370" font-size="19" class="cardinality" >1</text>
+<text x="696" y="1146" font-size="19" class="cardinality" >0..N</text>
+<path class="line" d="M330 580 V800"/>
+<rect x="253.0" y="672" width="154" height="30" rx="7" fill="#edf3ee" stroke="none" />
+<text x="330" y="694" font-size="18" class="relation" text-anchor="middle">TruckId único</text>
+<text x="350" y="610" font-size="19" class="cardinality" >0..1</text>
+<text x="350" y="782" font-size="19" class="cardinality" >0..1</text>
+<path class="line" d="M1490 459 H1410 V715 H1330"/>
+<rect x="1363.0" y="618" width="94" height="30" rx="7" fill="#edf3ee" stroke="none" />
+<text x="1410" y="640" font-size="18" class="relation" text-anchor="middle">RouteId</text>
+<text x="1464" y="445" font-size="19" class="cardinality" >1</text>
+<text x="1346" y="700" font-size="19" class="cardinality" >0..N</text>
+<path class="line" d="M1490 1400 H1410 V1100 H1330"/>
+<rect x="1363.0" y="1240" width="94" height="30" rx="7" fill="#edf3ee" stroke="none" />
+<text x="1410" y="1262" font-size="18" class="relation" text-anchor="middle">GoodsId</text>
+<text x="1464" y="1386" font-size="19" class="cardinality" >1</text>
+<text x="1346" y="1086" font-size="19" class="cardinality" >0..N</text>
+<path class="line" d="M2305 770 V930"/>
+<rect x="2263.0" y="833" width="84" height="30" rx="7" fill="#edf3ee" stroke="none" />
+<text x="2305" y="855" font-size="18" class="relation" text-anchor="middle">UserId</text>
+<text x="2325" y="801" font-size="19" class="cardinality" >1</text>
+<text x="2325" y="914" font-size="19" class="cardinality" >0..N</text>
+<text x="2305" y="886" font-size="14" class="muted" text-anchor="middle">ON DELETE CASCADE</text>
+<rect x="120" y="300" width="420" height="280" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<text x="144" y="335" font-size="27" class="heading" >Trucks</text>
+<text x="144" y="361" font-size="17" class="muted" >Flota de camiones</text>
+<path d="M120 376 H540" stroke="#e6ece7"/>
+<rect x="135" y="390" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="159.5" y="405" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="196" y="407" font-size="20" class="field" >Id</text>
+<text x="520" y="407" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="121" y="420" width="418" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<rect x="135" y="428" width="49" height="22" rx="5" fill="#f0f1ee" stroke="none" />
+<text x="159.5" y="443" font-size="12" class="tag" text-anchor="middle">UK</text>
+<text x="196" y="445" font-size="20" class="field" >Unit</text>
+<text x="520" y="445" font-size="17" class="mono type" text-anchor="end">nvarchar(20)</text>
+<text x="196" y="483" font-size="20" class="field" >Model</text>
+<text x="520" y="483" font-size="17" class="mono type" text-anchor="end">nvarchar(60)</text>
+<rect x="121" y="496" width="418" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="196" y="521" font-size="20" class="field" >Capacity</text>
+<text x="520" y="521" font-size="17" class="mono type" text-anchor="end">decimal(12,2)</text>
+<text x="142" y="566" font-size="15" class="muted" >Id autogenerado · capacidad en kg</text>
+<rect x="120" y="800" width="420" height="280" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<text x="144" y="835" font-size="27" class="heading" >Drivers</text>
+<text x="144" y="861" font-size="17" class="muted" >Choferes y asignación actual</text>
+<path d="M120 876 H540" stroke="#e6ece7"/>
+<rect x="135" y="890" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="159.5" y="905" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="196" y="907" font-size="20" class="field" >Id</text>
+<text x="520" y="907" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="121" y="920" width="418" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="196" y="945" font-size="20" class="field" >Name</text>
+<text x="520" y="945" font-size="17" class="mono type" text-anchor="end">nvarchar(80)</text>
+<rect x="135" y="966" width="49" height="22" rx="5" fill="#f0f1ee" stroke="none" />
+<text x="159.5" y="981" font-size="12" class="tag" text-anchor="middle">UK</text>
+<text x="196" y="983" font-size="20" class="field" >License</text>
+<text x="520" y="983" font-size="17" class="mono type" text-anchor="end">nvarchar(40)</text>
+<rect x="121" y="996" width="418" height="38" rx="0" fill="#f0f7f2" stroke="none" />
+<rect x="135" y="1004" width="49" height="22" rx="5" fill="#deeee3" stroke="none" />
+<text x="159.5" y="1019" font-size="12" class="tag" text-anchor="middle">FK/UK</text>
+<text x="196" y="1021" font-size="20" class="field" >TruckId ?</text>
+<text x="520" y="1021" font-size="17" class="mono type" text-anchor="end">int</text>
+<text x="142" y="1066" font-size="15" class="muted" >UNIQUE filtrado: TruckId IS NOT NULL</text>
+<rect x="120" y="1280" width="420" height="204" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<text x="144" y="1315" font-size="27" class="heading" >Clients</text>
+<text x="144" y="1341" font-size="17" class="muted" >Clientes</text>
+<path d="M120 1356 H540" stroke="#e6ece7"/>
+<rect x="135" y="1370" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="159.5" y="1385" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="196" y="1387" font-size="20" class="field" >Id</text>
+<text x="520" y="1387" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="121" y="1400" width="418" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<rect x="135" y="1408" width="49" height="22" rx="5" fill="#f0f1ee" stroke="none" />
+<text x="159.5" y="1423" font-size="12" class="tag" text-anchor="middle">UK</text>
+<text x="196" y="1425" font-size="20" class="field" >Name</text>
+<text x="520" y="1425" font-size="17" class="mono type" text-anchor="end">nvarchar(70)</text>
+<text x="142" y="1470" font-size="15" class="muted" >Id autogenerado</text>
+<rect x="1490" y="300" width="420" height="318" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<text x="1514" y="335" font-size="27" class="heading" >Routes</text>
+<text x="1514" y="361" font-size="17" class="muted" >Origen, destino y planificación</text>
+<path d="M1490 376 H1910" stroke="#e6ece7"/>
+<rect x="1505" y="390" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="1529.5" y="405" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="1566" y="407" font-size="20" class="field" >Id</text>
+<text x="1890" y="407" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="1491" y="420" width="418" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="1566" y="445" font-size="20" class="field" >Origin</text>
+<text x="1890" y="445" font-size="17" class="mono type" text-anchor="end">nvarchar(60)</text>
+<text x="1566" y="483" font-size="20" class="field" >Destination</text>
+<text x="1890" y="483" font-size="17" class="mono type" text-anchor="end">nvarchar(60)</text>
+<rect x="1491" y="496" width="418" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="1566" y="521" font-size="20" class="field" >Distance</text>
+<text x="1890" y="521" font-size="17" class="mono type" text-anchor="end">int</text>
+<text x="1566" y="559" font-size="20" class="field" >Duration</text>
+<text x="1890" y="559" font-size="17" class="mono type" text-anchor="end">int</text>
+<text x="1512" y="604" font-size="15" class="muted" >UNIQUE (Origin, Destination)</text>
+<rect x="1490" y="1260" width="420" height="280" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<text x="1514" y="1295" font-size="27" class="heading" >Goods</text>
+<text x="1514" y="1321" font-size="17" class="muted" >Catálogo de mercancías</text>
+<path d="M1490 1336 H1910" stroke="#e6ece7"/>
+<rect x="1505" y="1350" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="1529.5" y="1365" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="1566" y="1367" font-size="20" class="field" >Id</text>
+<text x="1890" y="1367" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="1491" y="1380" width="418" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<rect x="1505" y="1388" width="49" height="22" rx="5" fill="#f0f1ee" stroke="none" />
+<text x="1529.5" y="1403" font-size="12" class="tag" text-anchor="middle">UK</text>
+<text x="1566" y="1405" font-size="20" class="field" >Name</text>
+<text x="1890" y="1405" font-size="17" class="mono type" text-anchor="end">nvarchar(80)</text>
+<text x="1566" y="1443" font-size="20" class="field" >CargoType</text>
+<text x="1890" y="1443" font-size="17" class="mono type" text-anchor="end">nvarchar(30)</text>
+<rect x="1491" y="1456" width="418" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="1566" y="1481" font-size="20" class="field" >Handling</text>
+<text x="1890" y="1481" font-size="17" class="mono type" text-anchor="end">nvarchar(100)</text>
+<text x="1512" y="1526" font-size="15" class="muted" >CargoType: 4 valores permitidos</text>
+<rect x="760" y="600" width="570" height="622" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<rect x="760" y="600" width="570" height="76" rx="18" fill="#245b46" stroke="none" />
+<rect x="760" y="640" width="570" height="36" rx="0" fill="#245b46" stroke="none" />
+<text x="784" y="634" font-size="28" class="" style="fill:#fff;font-weight:650">Shipments</text>
+<text x="784" y="660" font-size="17" class="" style="fill:#c8ded0">Envíos · punto central de la operación</text>
+<path d="M760 676 H1330" stroke="#e6ece7"/>
+<rect x="775" y="690" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="799.5" y="705" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="836" y="707" font-size="20" class="field" >Id</text>
+<text x="1310" y="707" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="761" y="720" width="568" height="38" rx="0" fill="#f0f7f2" stroke="none" />
+<rect x="775" y="728" width="49" height="22" rx="5" fill="#deeee3" stroke="none" />
+<text x="799.5" y="743" font-size="12" class="tag" text-anchor="middle">FK</text>
+<text x="836" y="745" font-size="20" class="field" >ClientId</text>
+<text x="1310" y="745" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="761" y="758" width="568" height="38" rx="0" fill="#f0f7f2" stroke="none" />
+<rect x="775" y="766" width="49" height="22" rx="5" fill="#deeee3" stroke="none" />
+<text x="799.5" y="781" font-size="12" class="tag" text-anchor="middle">FK</text>
+<text x="836" y="783" font-size="20" class="field" >RouteId</text>
+<text x="1310" y="783" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="761" y="796" width="568" height="38" rx="0" fill="#f0f7f2" stroke="none" />
+<rect x="775" y="804" width="49" height="22" rx="5" fill="#deeee3" stroke="none" />
+<text x="799.5" y="819" font-size="12" class="tag" text-anchor="middle">FK</text>
+<text x="836" y="821" font-size="20" class="field" >GoodsId</text>
+<text x="1310" y="821" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="761" y="834" width="568" height="38" rx="0" fill="#f0f7f2" stroke="none" />
+<rect x="775" y="842" width="49" height="22" rx="5" fill="#deeee3" stroke="none" />
+<text x="799.5" y="857" font-size="12" class="tag" text-anchor="middle">FK</text>
+<text x="836" y="859" font-size="20" class="field" >DriverId</text>
+<text x="1310" y="859" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="761" y="872" width="568" height="38" rx="0" fill="#f0f7f2" stroke="none" />
+<rect x="775" y="880" width="49" height="22" rx="5" fill="#deeee3" stroke="none" />
+<text x="799.5" y="895" font-size="12" class="tag" text-anchor="middle">FK</text>
+<text x="836" y="897" font-size="20" class="field" >TruckId</text>
+<text x="1310" y="897" font-size="17" class="mono type" text-anchor="end">int</text>
+<text x="836" y="935" font-size="20" class="field" >Weight</text>
+<text x="1310" y="935" font-size="17" class="mono type" text-anchor="end">decimal(12,2)</text>
+<rect x="761" y="948" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="836" y="973" font-size="20" class="field" >Departure</text>
+<text x="1310" y="973" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<text x="836" y="1011" font-size="20" class="field" >Arrival</text>
+<text x="1310" y="1011" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<rect x="761" y="1024" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="836" y="1049" font-size="20" class="field" >Status</text>
+<text x="1310" y="1049" font-size="17" class="mono type" text-anchor="end">nvarchar(20)</text>
+<text x="836" y="1087" font-size="20" class="field" >StartedAt ?</text>
+<text x="1310" y="1087" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<rect x="761" y="1100" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="836" y="1125" font-size="20" class="field" >DeliveredAt ?</text>
+<text x="1310" y="1125" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<text x="836" y="1163" font-size="20" class="field" >CreatedAt</text>
+<text x="1310" y="1163" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<text x="782" y="1208" font-size="15" class="muted" >IDENTITY desde 1001 · Arrival &gt; Departure</text>
+<rect x="760" y="1390" width="570" height="204" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<text x="784" y="1425" font-size="27" class="heading" >SchemaMigrations</text>
+<text x="784" y="1451" font-size="17" class="muted" >Control de versiones del esquema</text>
+<path d="M760 1466 H1330" stroke="#e6ece7"/>
+<rect x="775" y="1480" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="799.5" y="1495" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="836" y="1497" font-size="20" class="field" >Version</text>
+<text x="1310" y="1497" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="761" y="1510" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="836" y="1535" font-size="20" class="field" >AppliedAt</text>
+<text x="1310" y="1535" font-size="17" class="mono type" text-anchor="end">datetime2</text>
+<text x="782" y="1580" font-size="15" class="muted" >Tabla técnica independiente · sin claves foráneas</text>
+<rect x="2020" y="300" width="570" height="470" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<text x="2044" y="335" font-size="27" class="heading" >AuthUsers</text>
+<text x="2044" y="361" font-size="17" class="muted" >Usuarios de la aplicación</text>
+<path d="M2020 376 H2590" stroke="#e6ece7"/>
+<rect x="2035" y="390" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="2059.5" y="405" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="2096" y="407" font-size="20" class="field" >Id</text>
+<text x="2570" y="407" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="2021" y="420" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<rect x="2035" y="428" width="49" height="22" rx="5" fill="#f0f1ee" stroke="none" />
+<text x="2059.5" y="443" font-size="12" class="tag" text-anchor="middle">UK</text>
+<text x="2096" y="445" font-size="20" class="field" >Email</text>
+<text x="2570" y="445" font-size="17" class="mono type" text-anchor="end">nvarchar(254)</text>
+<text x="2096" y="483" font-size="20" class="field" >Name</text>
+<text x="2570" y="483" font-size="17" class="mono type" text-anchor="end">nvarchar(80)</text>
+<rect x="2021" y="496" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="2096" y="521" font-size="20" class="field" >PasswordHash</text>
+<text x="2570" y="521" font-size="17" class="mono type" text-anchor="end">varchar(256)</text>
+<text x="2096" y="559" font-size="20" class="field" >IsActive</text>
+<text x="2570" y="559" font-size="17" class="mono type" text-anchor="end">bit</text>
+<rect x="2021" y="572" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="2096" y="597" font-size="20" class="field" >MustChangePassword</text>
+<text x="2570" y="597" font-size="17" class="mono type" text-anchor="end">bit</text>
+<text x="2096" y="635" font-size="20" class="field" >FailedAttempts</text>
+<text x="2570" y="635" font-size="17" class="mono type" text-anchor="end">int</text>
+<rect x="2021" y="648" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="2096" y="673" font-size="20" class="field" >LockedUntil ?</text>
+<text x="2570" y="673" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<text x="2096" y="711" font-size="20" class="field" >CreatedAt</text>
+<text x="2570" y="711" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<text x="2042" y="756" font-size="15" class="muted" >Contraseñas almacenadas como hash</text>
+<rect x="2020" y="930" width="570" height="280" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<text x="2044" y="965" font-size="27" class="heading" >AuthSessions</text>
+<text x="2044" y="991" font-size="17" class="muted" >Sesiones de usuario</text>
+<path d="M2020 1006 H2590" stroke="#e6ece7"/>
+<rect x="2035" y="1020" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="2059.5" y="1035" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="2096" y="1037" font-size="20" class="field" >TokenHash</text>
+<text x="2570" y="1037" font-size="17" class="mono type" text-anchor="end">char(64)</text>
+<rect x="2021" y="1050" width="568" height="38" rx="0" fill="#f0f7f2" stroke="none" />
+<rect x="2035" y="1058" width="49" height="22" rx="5" fill="#deeee3" stroke="none" />
+<text x="2059.5" y="1073" font-size="12" class="tag" text-anchor="middle">FK</text>
+<text x="2096" y="1075" font-size="20" class="field" >UserId</text>
+<text x="2570" y="1075" font-size="17" class="mono type" text-anchor="end">int</text>
+<text x="2096" y="1113" font-size="20" class="field" >ExpiresAt</text>
+<text x="2570" y="1113" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<rect x="2021" y="1126" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="2096" y="1151" font-size="20" class="field" >CreatedAt</text>
+<text x="2570" y="1151" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<text x="2042" y="1196" font-size="15" class="muted" >Índice (UserId, ExpiresAt)</text>
+<rect x="2020" y="1310" width="570" height="242" rx="18" fill="#fff" stroke="#d7e1d9" filter="url(#shadow)"/>
+<text x="2044" y="1345" font-size="27" class="heading" >AuthLoginThrottle</text>
+<text x="2044" y="1371" font-size="17" class="muted" >Control de intentos de acceso</text>
+<path d="M2020 1386 H2590" stroke="#e6ece7"/>
+<rect x="2035" y="1400" width="49" height="22" rx="5" fill="#e7eef9" stroke="none" />
+<text x="2059.5" y="1415" font-size="12" class="tag" text-anchor="middle">PK</text>
+<text x="2096" y="1417" font-size="20" class="field" >KeyHash</text>
+<text x="2570" y="1417" font-size="17" class="mono type" text-anchor="end">char(64)</text>
+<rect x="2021" y="1430" width="568" height="38" rx="0" fill="#fafbf9" stroke="none" />
+<text x="2096" y="1455" font-size="20" class="field" >Attempts</text>
+<text x="2570" y="1455" font-size="17" class="mono type" text-anchor="end">int</text>
+<text x="2096" y="1493" font-size="20" class="field" >WindowStart</text>
+<text x="2570" y="1493" font-size="17" class="mono type" text-anchor="end">datetime2(0)</text>
+<text x="2042" y="1538" font-size="15" class="muted" >Tabla técnica independiente · sin claves foráneas</text>
+<text x="90" y="1655" font-size="20" class="muted" >Cada envío referencia un cliente, una ruta, una mercancía, un chofer y un camión.</text>
+<text x="2020" y="1635" font-size="19" class="muted" >La autenticación no tiene FK hacia</text>
+<text x="2020" y="1664" font-size="19" class="muted" >los registros logísticos.</text>
+<text x="60" y="1760" font-size="20" class="" font-weight="550">PK  primaria     FK  foránea     UK  único     ?  permite NULL</text>
+<text x="2640" y="1760" font-size="20" class="muted" text-anchor="end">1 = uno obligatorio     0..1 = opcional     0..N = ninguno o varios</text>
+<text x="60" y="1793" font-size="17" class="muted" >Las conexiones representan claves foráneas reales; los índices y restricciones completos se detallan en el documento Mermaid.</text>
+</svg>
