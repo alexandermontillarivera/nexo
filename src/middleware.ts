@@ -8,6 +8,8 @@ import {
 import { json } from "@/server/http"
 export const onRequest = defineMiddleware(async (context, next) => {
 	const path = context.url.pathname.replace(/\/$/, "") || "/"
+	// Health checks from the hosting platform carry no session cookie.
+	if (path === "/api/health") return next()
 	const api = path.startsWith("/api/"),
 		publicRoute = path === "/login" || path === "/api/auth/login"
 	context.locals.user = null
